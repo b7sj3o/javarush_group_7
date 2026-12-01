@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block body %}
+<header>
+  {% if user.picture %}<img src="{{ user.picture }}" alt="" referrerpolicy="no-referrer">{% endif %}
+  <div>
+    <b>{{ user.name }}</b><br><span class="muted">{{ user.sub }}</span>
+  </div>
+  <div class="spacer"></div>
+  <a href="/create_row">Create row</a>
+  <a href="/2fa/setup">2FA</a>&nbsp;&nbsp;
+  <a class="btn" href="/logout">Вийти</a>
+</header>
+<main>
+  <div class="card">
+    <h2>📁 Останні файли в Drive</h2>
+    {% if files.error %}<p class="error">{{ files.error }}</p>
+    {% elif not files.data %}<p class="muted">Файлів немає</p>
+    {% else %}
+      <ul>
+      {% for f in files.data %}
+        <li>{% if f.iconLink %}<img src="{{ f.iconLink }}" alt="">{% endif %}
+          <a href="{{ f.webViewLink }}" target="_blank">{{ f.name }}</a>
+          <span class="muted">{{ f.modifiedTime[:10] }}</span></li>
+      {% endfor %}
+      </ul>
+    {% endif %}
+  </div>
+
+  <div class="card">
+    <h2>📅 Найближчі події</h2>
+    {% if events.error %}<p class="error">{{ events.error }}</p>
+    {% elif not events.data %}<p class="muted">Подій немає</p>
+    {% else %}
+      <ul>
+      {% for e in events.data %}
+        <li><b>{{ e.start[:16].replace("T", " ") }}</b> — <a href="{{ e.link }}" target="_blank">{{ e.summary }}</a></li>
+      {% endfor %}
+      </ul>
+    {% endif %}
+  </div>
+
+  <div class="card">
+    <h2>📊 Журнал входів (Google Sheets)</h2>
+    {% if logins.error %}<p class="error">{{ logins.error }}</p>
+    {% elif not logins.data %}<p class="muted">Таблиця порожня</p>
+    {% else %}
+      <table>
+      {% for row in logins.data %}
+        <tr>{% for cell in row %}<td>{{ cell }}</td>{% endfor %}</tr>
+      {% endfor %}
+      </table>
+    {% endif %}
+  </div>
+
+  <div class="card">
+    <h2>🔑 Дозволи, які ви дали</h2>
+    <ul>{% for s in user.scopes.split() %}<li class="muted">{{ s }}</li>{% endfor %}</ul>
+  </div>
+</main>
+{% endblock %}

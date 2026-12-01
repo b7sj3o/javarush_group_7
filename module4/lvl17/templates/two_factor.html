@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block body %}
+<main>
+  <div class="card">
+    <h2>🔐 Двофакторна автентифікація</h2>
+    {% if qr_svg %}
+      <p>Відскануйте QR у Google Authenticator (або введіть ключ вручну):</p>
+      <div style="width: 220px">{{ qr_svg | safe }}</div>
+      <p class="muted">Ключ: <code>{{ secret }}</code></p>
+    {% endif %}
+    {% if result is not none %}
+      {% if result %}<p>✅ Код правильний</p>{% else %}<p class="error">❌ Код неправильний</p>{% endif %}
+    {% endif %}
+    <form method="post" action="/2fa/verify">
+      <input name="code" placeholder="123456" maxlength="6" autocomplete="one-time-code">
+      <button>Перевірити</button>
+    </form>
+    <p><a href="/dashboard">← До дашборду</a></p>
+  </div>
+</main>
+{% endblock %}

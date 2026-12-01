@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block body %}
+<main>
+  <div class="card">
+    <h2>Мій Google-дашборд</h2>
+    {% if error %}<p class="error">{{ error }}</p>{% endif %}
+    {% if user %}
+      <p>Ви вже увійшли як {{ user.name }}.</p>
+      <a class="btn" href="/dashboard">До дашборду</a>
+    {% else %}
+      <p>Увійдіть через Google: побачите свої файли з Drive, найближчі події та журнал входів.</p>
+      <a class="btn" href="/login">Увійти через Google</a>
+    {% endif %}
+  </div>
+</main>
+{% endblock %}
