@@ -1,0 +1,37 @@
+{
+  "modules": {
+    "1": {
+      "projects": [
+        {
+          "slug": "telegram-gpt-bot",
+          "title": "Telegram-бот з ChatGPT",
+          "page": "module1-telegram-gpt-bot.html"
+        }
+      ]
+    },
+    "2": {
+      "projects": [
+        {
+          "slug": "image-server",
+          "title": "Сервер зображень",
+          "page": "module2-image-server.html"
+        }
+      ]
+    },
+    "3": {
+      "projects": [
+        {
+          "slug": "django-shop",
+          "title": "Інтернет-магазин на Django/DRF",
+          "page": "module3-django-shop.html"
+        }
+      ]
+    },
+    "4": {
+      "projects": []
+    },
+    "5": {
+      "projects": []
+    }
+  }
+}

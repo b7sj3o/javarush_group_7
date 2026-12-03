@@ -18,6 +18,7 @@
   --blue:#2A66A8; --yellow:#FFD43B; --rule:#D8DFEC;
   --red-soft:#FFE3E3;
   --yt:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 20'%3E%3Cpath fill='%23FF0000' d='M27.4 3.1A3.5 3.5 0 0 0 24.9.6C22.7 0 14 0 14 0S5.3 0 3.1.6A3.5 3.5 0 0 0 .6 3.1C0 5.3 0 10 0 10s0 4.7.6 6.9a3.5 3.5 0 0 0 2.5 2.5C5.3 20 14 20 14 20s8.7 0 10.9-.6a3.5 3.5 0 0 0 2.5-2.5C28 14.7 28 10 28 10s0-4.7-.6-6.9z'/%3E%3Cpath fill='%23fff' d='M11.2 14.3 18.5 10l-7.3-4.3z'/%3E%3C/svg%3E");
+  --folder:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 20'%3E%3Cpath fill='none' stroke='%232A66A8' stroke-width='2' stroke-linejoin='round' d='M2 4.5A1.5 1.5 0 0 1 3.5 3H9l2 2.5h9.5A1.5 1.5 0 0 1 22 7v9.5a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 2 16.5z'/%3E%3C/svg%3E");
   --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
   --text:"Onest",system-ui,-apple-system,"Segoe UI",sans-serif;
   --display:"Unbounded","Onest",system-ui,sans-serif;
@@ -70,6 +71,15 @@ summary:focus-visible{outline:2px solid var(--blue);outline-offset:-3px;border-r
   transition:background-size .16s ease-out}
 .video:hover,.video:active,.video:focus-visible{background-size:26px auto,100% 100%}
 .video:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+/* «Проєкти»: the last row of a module, a folder where the level number would be. */
+.proj{background:#F8FAFD}
+.proj .num{background-image:var(--folder),linear-gradient(var(--yellow),var(--yellow));
+  background-repeat:no-repeat;background-position:center,left;background-size:20px auto,0 100%}
+.proj .row:hover .num,.proj .row:active .num,.proj .row:focus-visible .num{background-size:20px auto,100% 100%}
+.proj .title{font-weight:600}
+.soon{margin-left:10px;padding:2px 8px;border-radius:999px;background:var(--paper);
+  font:500 12px/1.4 var(--mono);color:var(--muted)}
+.is-soon .title{color:var(--muted)}
 
 @media (min-width:700px){
   .wrap{padding-inline:24px}
@@ -116,6 +126,7 @@ summary:focus-visible{outline:2px solid var(--blue);outline-offset:-3px;border-r
 <li class="has-video"><a class="row" href="https://drive.google.com/file/d/1oMeU4H-6c9DXMgBYrxLcNbZ4POYj72b7/view?usp=sharing" target="_blank" rel="noopener"><span class="num">22</span><span class="title">Event Loop та Task</span></a><a class="video" data-lesson="1.22" href="https://youtu.be/dGVeZeXnOuk" target="_blank" rel="noopener" title="Відео" aria-label="Відео: Event Loop та Task"></a></li>
 <li class="has-video"><a class="row" href="https://drive.google.com/file/d/1JifOGsyzAe82gzJmEvwz3PCbWXY5FiPR/view?usp=sharing" target="_blank" rel="noopener"><span class="num">23</span><span class="title">Future, контекстні менеджери, ітератори,генератори</span></a><a class="video" data-lesson="1.23" href="https://youtu.be/d-q7KGTAkdI" target="_blank" rel="noopener" title="Відео" aria-label="Відео: Future, контекстні менеджери, ітератори,генератори"></a></li>
 <li class="has-video"><a class="row" href="https://drive.google.com/file/d/1hDQVPpQvAxKy4IDTSTebRA2vT8uFjZsS/view?usp=sharing" target="_blank" rel="noopener"><span class="num">24</span><span class="title">Основи роботи з Git</span></a><a class="video" data-lesson="1.24" href="https://youtu.be/bd6bMEsvkBk" target="_blank" rel="noopener" title="Відео" aria-label="Відео: Основи роботи з Git"></a></li>
+<li class="proj"><a class="row" href="projects/module1.html"><span class="num" aria-hidden="true"></span><span class="title">Проєкти</span></a></li>
 </ol>
 </details>
 <details class="mod" id="m2" data-name="Fullstack">
@@ -141,6 +152,7 @@ summary:focus-visible{outline:2px solid var(--blue);outline-offset:-3px;border-r
 <li class="has-video"><a class="row" href="https://drive.google.com/file/d/13O78bo6tz7RbBLN1SIdhLnAaS53A_WW2/view?usp=sharing" target="_blank" rel="noopener"><span class="num">18</span><span class="title">JOIN та модель зв&#x27;язків</span></a><a class="video" data-lesson="2.18" href="https://youtu.be/Ofx0mFuYW2w" target="_blank" rel="noopener" title="Відео" aria-label="Відео: JOIN та модель зв&#x27;язків"></a></li>
 <li class="has-video"><a class="row" href="https://drive.google.com/file/d/1KRlWH3p9jz51-I0yoB08r1i8IAiiwMVd/view?usp=sharing" target="_blank" rel="noopener"><span class="num">19</span><span class="title">Схема (DDL), зміни даних (DML) та Транзакції</span></a><a class="video" data-lesson="2.19" href="https://youtu.be/p71QCuAuNGU" target="_blank" rel="noopener" title="Відео" aria-label="Відео: Схема (DDL), зміни даних (DML) та Транзакції"></a></li>
 <li class="has-video"><a class="row" href="https://drive.google.com/file/d/11rK8mq86gKT6bVH-5Mb4Da48dFlV4ZfG/view?usp=sharing" target="_blank" rel="noopener"><span class="num">20</span><span class="title">Бонус. Psycopg 3</span></a><a class="video" data-lesson="2.20" href="https://youtu.be/xfjrfKKFmVI" target="_blank" rel="noopener" title="Відео" aria-label="Відео: Бонус. Psycopg 3"></a></li>
+<li class="proj"><a class="row" href="projects/module2.html"><span class="num" aria-hidden="true"></span><span class="title">Проєкти</span></a></li>
 </ol>
 </details>
 <details class="mod" id="m3" data-name="Django">
@@ -171,6 +183,7 @@ summary:focus-visible{outline:2px solid var(--blue);outline-offset:-3px;border-r
 <li class="has-video"><a class="row" href="https://drive.google.com/file/d/13Mr_Sse5rNAAOm6OzrS1qt0c6rJ-6TAG/view?usp=sharing" target="_blank" rel="noopener"><span class="num">23</span><span class="title">Документування API за допомогою Swagger та PyDoc</span></a><a class="video" data-lesson="3.23" href="https://youtu.be/C1Fhaap6aL4" target="_blank" rel="noopener" title="Відео" aria-label="Відео: Документування API за допомогою Swagger та PyDoc"></a></li>
 <li class="has-video"><a class="row" href="https://drive.google.com/file/d/1bV9s6lJ9FHZkXJuTwk8j5DAJVUI2aH_U/view?usp=sharing" target="_blank" rel="noopener"><span class="num">24</span><span class="title">Вступ до GraphQL з Django</span></a><a class="video" data-lesson="3.24" href="https://youtu.be/Ct1R9GXqXwo" target="_blank" rel="noopener" title="Відео" aria-label="Відео: Вступ до GraphQL з Django"></a></li>
 <li class="has-video"><a class="row" href="https://drive.google.com/file/d/1OJsmXvL_u6KAyb7buuqdovYv76-g3Ci2/view?usp=sharing" target="_blank" rel="noopener"><span class="num">25</span><span class="title">Створення складних GraphQL-запитів та оптимізація</span></a><a class="video" data-lesson="3.25" href="https://youtu.be/0uYSjtzedX8" target="_blank" rel="noopener" title="Відео" aria-label="Відео: Створення складних GraphQL-запитів та оптимізація"></a></li>
+<li class="proj"><a class="row" href="projects/module3.html"><span class="num" aria-hidden="true"></span><span class="title">Проєкти</span></a></li>
 </ol>
 </details>
 <details class="mod" id="m4" data-name="FastAPI">
@@ -197,6 +210,7 @@ summary:focus-visible{outline:2px solid var(--blue);outline-offset:-3px;border-r
 <li><a class="row" href="module4/level19.html"><span class="num">19</span><span class="title">Інтеграція Python та Telegram: Telethon і FastAPI</span></a></li>
 <li><a class="row" href="module4/level20.html"><span class="num">20</span><span class="title">Комплексна система обробки помилок</span></a></li>
 <li><a class="row" href="module4/level21.html"><span class="num">21</span><span class="title">Безпека та CORS у FastAPI</span></a></li>
+<li class="proj is-soon"><a class="row" href="projects/module4.html"><span class="num" aria-hidden="true"></span><span class="title">Проєкти<span class="soon">скоро</span></span></a></li>
 </ol>
 </details>
 <details class="mod" id="m5" data-name="Architecture &amp; Logic">
@@ -204,6 +218,7 @@ summary:focus-visible{outline:2px solid var(--blue);outline-offset:-3px;border-r
 <ol class="levels">
 <li><a class="row" href="module5/level01.html"><span class="num">01</span><span class="title">Архітектурні патерни</span></a></li>
 <li><a class="row" href="module5/level02.html"><span class="num">02</span><span class="title">Поведінкові патерни та Антипатерни</span></a></li>
+<li class="proj is-soon"><a class="row" href="projects/module5.html"><span class="num" aria-hidden="true"></span><span class="title">Проєкти<span class="soon">скоро</span></span></a></li>
 </ol>
 </details>
 </main>
