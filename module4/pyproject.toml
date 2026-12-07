@@ -6,6 +6,7 @@ readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
     "aio-pika>=10.2.3",
+    "aiogram>=3.34.0",
     "aiosqlite>=0.22.1",
     "alembic>=1.20.1",
     "asyncpg>=0.32.0",
@@ -23,6 +24,7 @@ dependencies = [
     "pyjwt>=2.15.1",
     "pymongo>=4.19.0",
     "pyotp>=2.12.2",
+    "python-dotenv>=1.2.4",
     "python-multipart>=0.0.32",
     "qrcode>=8.2",
     "redis[hiredis]>=8.1.0",
