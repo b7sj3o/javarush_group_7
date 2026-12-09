@@ -24,11 +24,13 @@ dependencies = [
     "pyjwt>=2.15.1",
     "pymongo>=4.19.0",
     "pyotp>=2.12.2",
+    "python-decouple>=3.8",
     "python-dotenv>=1.2.4",
     "python-multipart>=0.0.32",
     "qrcode>=8.2",
     "redis[hiredis]>=8.1.0",
     "sqlalchemy[asyncio]>=2.1.5",
+    "telethon>=1.46.0",
     "uvicorn[standard]>=0.54.0",
 ]
 
@@ -39,3 +41,4 @@ dev = [
     "pytest-asyncio>=1.4.0",
     "pytest-cov>=7.1.0",
 ]
+
