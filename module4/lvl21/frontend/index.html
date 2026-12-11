@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" href="data:,">
+  <title>Нотатки</title>
+  <style>
+    body { font-family: sans-serif; max-width: 480px; margin: 40px auto; }
+    #status { color: crimson; }
+  </style>
+</head>
+<body>
+  <h1>Нотатки</h1>
+  <p id="status"></p>
+
+  <form id="login-form">
+    <input id="username" placeholder="Логін" value="vitalik" autocomplete="username" required>
+    <input id="password" type="password" placeholder="Пароль" value="123456" autocomplete="current-password" required>
+    <button>Увійти</button>
+  </form>
+
+  <section id="notes-section" hidden>
+    <p>Ви увійшли як <b id="current-user"></b> <button id="logout">Вийти</button></p>
+    <form id="note-form">
+      <input id="note-text" placeholder="Нова нотатка" required>
+      <button>Додати</button>
+    </form>
+    <ul id="notes"></ul>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>
