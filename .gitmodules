@@ -1,0 +1,4 @@
+[submodule "module4_project"]
+	path = module4_project
+	url = https://github.com/b7sj3o/group7_module4_project.git
+	ignore = dirty
